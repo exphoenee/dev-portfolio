@@ -953,6 +953,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .carousel-stage {
+  /* the createDOMBlocks Carousel drives the drag offset through --carousel-drag */
+  --drag-x: var(--carousel-drag, 0px);
   --slide-w: 420px;
   position: relative;
   height: 620px;

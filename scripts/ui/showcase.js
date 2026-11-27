@@ -22,7 +22,8 @@
 import { $ } from '../dom.js';
 import { PROJECTS } from '../../data/portfolio-data.js';
 import { openImageModal } from '../modals/image.js';
-import { cardTitle } from '../render/projects.js';
+import { cardTitle } from '../app/derive.js';
+import { locale } from '../locale.js';
 
 const SLOT_S = 2;        // seconds a card spends on top, i.e. one deal
 const FAN = 6;           // cards visible in the pile; the rest are inside it
@@ -136,7 +137,7 @@ export function renderShowcase() {
       if (!card) return;
       const project = PROJECTS.find((p) => p.id === card.dataset.id);
       if (!project) return;
-      openImageModal(project.image, cardTitle(project));
+      openImageModal(project.image, cardTitle(project, locale.lang));
     });
   }
 
